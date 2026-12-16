@@ -9,7 +9,7 @@ Transforma um celular Android em **servidor de WhatsApp** para o **Muse**, o ass
 1. Instale o APK no Android (8 ou mais novo).
 2. **WhatsApp:** digite o número, toque em **Copiar código** e cole em *WhatsApp → Aparelhos conectados → Conectar com número de telefone*.
 3. **Permissões:** libere *Notificações* e *Bateria sem restrição*, que são obrigatórias. O *Início automático* é opcional.
-4. **Muse:** toque em **Copiar prompt completo para o Muse**, cole numa conversa do Muse e envie. Não precisa de chave nem login, porque a chave já vai dentro do link.
+4. **Muse:** toque em **1. Copiar prompt completo para o Muse**, cole numa conversa do Muse e envie. O Muse abre a tela *Armazenamento seguro de credenciais*: toque em **2. Copiar chave da API** no app, cole no campo *Chave da API* e toque em *Adicionar*.
 
 Para conectar outro número, use **Meus números → Adicionar número**. O link do Muse continua o mesmo.
 
@@ -48,7 +48,7 @@ Baixe o repositório e publique o relay e a página no seu domínio. O app apont
 | Item | Como funciona |
 |---|---|
 | Link do Muse | `/mcp/<id>/<chave>`. O id tem 128 bits e a chave (`mwpp_…`) tem 256 bits. O link inteiro é o segredo. |
-| Por que a chave vai no link | O Muse pede chave ou login quando o servidor exige cabeçalho, ou responde 401 com `WWW-Authenticate`. Com a chave no link, colar o prompt basta. |
+| Chave no link **e** na tela do Muse | O Muse sempre exige a "Chave da API" na tela de credenciais dele, e o app tem um botão para copiá-la. A chave também vai no link, então funciona seja qual for o cabeçalho que o Muse usa para enviá-la. |
 | Chave no relay | O relay guarda só o hash. A chave também é conferida **no celular**, como defesa extra. |
 | Link errado | `403`, sem `WWW-Authenticate`, para o cliente não abrir uma tela de login que não existe. |
 | Chave no cabeçalho | Continua aceita em `/mcp/<id>` com `X-API-Key` ou `Bearer`. Nesse caso, chave errada recebe `401`. |

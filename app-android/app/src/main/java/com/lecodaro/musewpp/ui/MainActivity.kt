@@ -368,31 +368,47 @@ fun StepMuse(status: CoreStatus, onBack: () -> Unit, onDone: () -> Unit) {
     }
 }
 
-/** O botão principal: copia o prompt completo (link com a chave + regras de uso). */
+/**
+ * Os dois botões do Muse, na ordem de uso:
+ * 1) prompt completo (cola no chat); 2) chave da API (cola na tela de credenciais do Muse).
+ */
 @Composable
 fun CopyPromptButton(status: CoreStatus) {
     val ctx = LocalContext.current
-    val ready = status.mcpUrl.isNotEmpty()
+    val ready = status.mcpUrl.isNotEmpty() && status.apiKey.isNotEmpty()
     Button(
         enabled = ready,
         onClick = {
             copy(ctx, "Prompt para o Muse", MusePrompt.build(status.mcpUrl, status.accounts.filter { it.loggedIn }.map { it.phone }),
-                "Prompt copiado! Agora cole numa conversa do Muse e envie")
+                "Prompt copiado! Cole numa conversa do Muse e envie")
         },
-        modifier = Modifier.fillMaxWidth().height(64.dp),
+        modifier = Modifier.fillMaxWidth().height(60.dp),
         shape = RoundedCornerShape(14.dp)
     ) {
-        Text(if (ready) "Copiar prompt completo para o Muse" else "Preparando…", fontSize = 17.sp, fontWeight = FontWeight.Bold,
+        Text(if (ready) "1. Copiar prompt completo para o Muse" else "Preparando…", fontSize = 16.sp, fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center)
     }
+    Text("Cole numa conversa nova do Muse e envie.", fontSize = 13.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp, bottom = 10.dp))
+    Button(
+        enabled = ready,
+        onClick = { copy(ctx, "Chave da API", status.apiKey, "Chave copiada! Cole no campo \"Chave da API\" do Muse") },
+        modifier = Modifier.fillMaxWidth().height(60.dp),
+        shape = RoundedCornerShape(14.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
+    ) {
+        Text("2. Copiar chave da API", fontSize = 16.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+    }
+    Text("Quando o Muse abrir \"Armazenamento seguro de credenciais\", volte aqui, toque neste botão, cole no campo \"Chave da API\" e toque em Adicionar.",
+        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
 }
 
 @Composable
 fun MuseHowTo() {
     Text("Como usar:", fontWeight = FontWeight.Bold)
-    Text("1. Toque no botão verde acima. Ele copia tudo o que o Muse precisa.")
-    Text("2. Abra o Muse, comece uma conversa nova, cole e envie.")
-    Text("3. O Muse cria o conector \"WhatsApp\" sozinho. Não precisa de chave nem login: a chave já está no link. Se ele pedir, responda \"não precisa, a autenticação é Nenhuma\".")
+    Text("1. Toque em \"1. Copiar prompt completo\". Abra o Muse, comece uma conversa nova, cole e envie.")
+    Text("2. O Muse abre a tela \"Armazenamento seguro de credenciais\" (o primeiro campo já vem com lecodaro.com).")
+    Text("3. Volte ao Muse WPP, toque em \"2. Copiar chave da API\", volte ao Muse, cole no campo \"Chave da API\" e toque em Adicionar.")
     Text("4. Quando o Muse pedir para usar o WhatsApp, toque em Permitir (ou Permitir sempre, se aparecer).")
     Spacer(Modifier.height(8.dp))
     Text(
@@ -400,7 +416,7 @@ fun MuseHowTo() {
         fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Spacer(Modifier.height(8.dp))
-    Text("⚠ O prompt tem o link secreto do seu WhatsApp. Não mande para ninguém. Se vazar, toque em \"Gerar link novo\".",
+    Text("⚠ O prompt e a chave dão acesso ao seu WhatsApp. Não mande para ninguém. Se vazar, toque em \"Gerar link novo\".",
         fontSize = 13.sp, color = Red)
 }
 
@@ -427,8 +443,8 @@ fun Home(status: CoreStatus) {
 
     // 1) o mais importante primeiro
     CopyPromptButton(status)
-    Text("Cole numa conversa do Muse e envie. Serve para todos os seus números.", fontSize = 13.sp,
-        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+    Text("Um link e uma chave servem para todos os seus números.", fontSize = 13.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
     Spacer(Modifier.height(12.dp))
 
     if (!permsOk) {
@@ -509,7 +525,7 @@ fun Home(status: CoreStatus) {
     if (confirmKey) AlertDialog(
         onDismissRequest = { confirmKey = false },
         title = { Text("Gerar link novo?") },
-        text = { Text("O link atual para de funcionar na hora. Depois copie o prompt de novo e cole no Muse.") },
+        text = { Text("O link e a chave atuais param de funcionar na hora. Depois apague o conector WhatsApp no Muse e conecte de novo (prompt + chave).") },
         confirmButton = {
             TextButton(onClick = {
                 confirmKey = false

@@ -2,7 +2,9 @@ package com.lecodaro.musewpp.ui
 
 /**
  * O texto que a pessoa cola no Muse. Vai tudo junto: como conectar e como usar.
- * A chave está DENTRO do link, então o Muse não precisa pedir chave nem login.
+ * O Muse sempre abre a tela "Armazenamento seguro de credenciais" e exige a "Chave da API":
+ * a pessoa cola a chave pelo botão "Copiar chave da API". A chave também vai no link, então
+ * funciona mesmo que o Muse mande a chave num cabeçalho diferente.
  */
 object MusePrompt {
     fun build(mcpUrl: String, phones: List<String>): String {
@@ -14,7 +16,7 @@ Quero conectar meu WhatsApp a você. Crie um conector personalizado (Custom Conn
 Nome: WhatsApp
 Transporte: remote streamable HTTP
 URL: $mcpUrl
-Autenticação: nenhuma (None). A chave de acesso já está dentro da URL. Não me peça chave, token, cabeçalho, senha nem login. Se aparecer um campo de autenticação, escolha "Nenhuma".
+Autenticação: chave de API (cabeçalho X-API-Key). Abra a tela segura de credenciais para eu colar a chave: ela já está copiada no app Muse WPP. Não peça a chave aqui no chat.
 $numeros
 Assim que conectar:
 1. Use a ferramenta whatsapp_status e me diga quais números estão conectados.

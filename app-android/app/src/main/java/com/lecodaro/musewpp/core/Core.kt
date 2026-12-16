@@ -30,6 +30,8 @@ data class CoreStatus(
     val relayDetail: String = "",
     /** Link completo para o Muse, já com a chave dentro. */
     val mcpUrl: String = "",
+    /** A mesma chave que vai no link; o Muse pede ela na tela "Armazenamento seguro de credenciais". */
+    val apiKey: String = "",
 ) {
     val connectedCount: Int get() = accounts.count { it.connected }
     val loggedInCount: Int get() = accounts.count { it.loggedIn }
@@ -56,6 +58,7 @@ data class CoreStatus(
                 relay = o.optBoolean("relay"),
                 relayDetail = o.optString("relay_detail"),
                 mcpUrl = o.optString("mcp_url"),
+                apiKey = o.optString("api_key"),
             )
         } catch (e: Exception) {
             CoreStatus()
