@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse WPP — conecte seu WhatsApp ao Muse</title>
+<meta name="description" content="App Android que transforma seu celular em um servidor de WhatsApp para o assistente Muse. Sem terminal, sem cadastro.">
+<meta name="theme-color" content="#128C4A">
+<style>
+  :root { --verde:#128C4A; --verde-esc:#0B5E33; --fundo:#F6F8F7; --texto:#16201B; --suave:#56635C; --borda:#DCE3DF; --alerta:#8A5A00; --alerta-bg:#FFF4D6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--texto); background:var(--fundo); line-height:1.55; font-size:17px; }
+  main { max-width:720px; margin:0 auto; padding:24px 18px 48px; }
+  header { text-align:center; padding:28px 0 8px; }
+  .logo { width:64px; height:64px; border-radius:18px; background:var(--verde); display:inline-flex; align-items:center; justify-content:center; }
+  h1 { font-size:2rem; margin:14px 0 4px; letter-spacing:-.02em; }
+  .sub { color:var(--suave); margin:0 auto; max-width:30em; }
+  .baixar { display:block; margin:26px auto 8px; max-width:420px; text-align:center; background:var(--verde); color:#fff; text-decoration:none; font-weight:700; font-size:1.15rem; padding:18px 22px; border-radius:14px; box-shadow:0 6px 18px rgba(18,140,74,.25); }
+  .baixar:active { transform:translateY(1px); }
+  .meta { text-align:center; color:var(--suave); font-size:.9rem; }
+  .meta code { font-size:.75rem; word-break:break-all; }
+  section { background:#fff; border:1px solid var(--borda); border-radius:16px; padding:20px 20px 8px; margin-top:22px; }
+  h2 { font-size:1.25rem; margin:0 0 12px; }
+  ol { padding-left:0; list-style:none; counter-reset:p; margin:0; }
+  ol > li { counter-increment:p; position:relative; padding:0 0 16px 46px; }
+  ol > li::before { content:counter(p); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--verde); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  ol > li strong { display:block; }
+  ul { padding-left:1.2em; margin:6px 0 12px; }
+  .aviso { background:var(--alerta-bg); border-color:#F1D48A; }
+  .aviso h2 { color:var(--alerta); }
+  .aviso li { margin-bottom:6px; }
+  details { border-top:1px solid var(--borda); padding:12px 0; }
+  details:first-of-type { border-top:0; }
+  summary { cursor:pointer; font-weight:600; }
+  kbd { font-family:inherit; background:#EEF2F0; border:1px solid var(--borda); border-radius:6px; padding:0 6px; font-size:.92em; }
+  footer { text-align:center; color:var(--suave); font-size:.85rem; margin-top:30px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="logo" aria-hidden="true">
+      <svg width="38" height="38" viewBox="0 0 48 48"><path fill="#fff" d="M24 4C12.95 4 4 12.4 4 22.8c0 4.2 1.46 8.08 3.94 11.2L6 44l10.4-3.2c2.36.84 4.9 1.3 7.6 1.3 11.05 0 20-8.4 20-18.8S35.05 4 24 4zM16 26.4a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2zm8 0a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2zm8 0a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>
+    </span>
+    <h1>Muse WPP</h1>
+    <p class="sub">Seu celular Android vira um servidor de WhatsApp para o <strong>Muse</strong>. Ele lê e responde mensagens por você, de um ou de vários números, sem computador, sem terminal e sem criar conta em lugar nenhum.</p>
+  </header>
+
+  <a class="baixar" href="{{APK_URL}}">Baixar o app (APK)</a>
+  <p class="meta">Versão {{VERSION}} · {{SIZE}} · Android 8 ou mais novo<br>
+  SHA-256: <code>{{SHA256}}</code></p>
+
+  <section>
+    <h2>Como funciona, em 3 passos</h2>
+    <ol>
+      <li><strong>Conecte o WhatsApp</strong>
+        Abra o app, digite o número (com DDI, ex.: +55 11 99999-9999) e toque em <kbd>Copiar código</kbd>.
+        No WhatsApp desse número: <kbd>⋮</kbd> → <kbd>Aparelhos conectados</kbd> → <kbd>Conectar um aparelho</kbd> → <kbd>Conectar com número de telefone</kbd> e cole o código.</li>
+      <li><strong>Libere as permissões</strong>
+        <em>Notificações</em> e <em>Bateria sem restrição</em> são obrigatórias: sem elas o Android desliga o servidor. O <em>Início automático</em> é opcional. Se o celular reiniciar, ele volta sozinho.</li>
+      <li><strong>Cole no Muse</strong>
+        Toque em <kbd>Copiar prompt completo para o Muse</kbd>, cole numa conversa do Muse e envie. O Muse cria o conector sozinho. <strong>Não precisa de chave nem login</strong>: a chave já vai dentro do link. Quando o Muse pedir para usar o WhatsApp, toque em <kbd>Permitir</kbd>.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Como instalar um APK (fora da Play Store)</h2>
+    <ol>
+      <li><strong>Baixe o arquivo</strong> tocando no botão verde acima.</li>
+      <li><strong>Abra o arquivo baixado</strong> (pela notificação ou em <kbd>Arquivos</kbd> → <kbd>Downloads</kbd>).</li>
+      <li><strong>Permita a instalação</strong> se o Android pedir: <kbd>Configurações</kbd> → <kbd>Permitir desta fonte</kbd> (“fontes desconhecidas”). Depois volte e toque em <kbd>Instalar</kbd>.</li>
+      <li><strong>Se o Play Protect avisar</strong>, toque em <kbd>Mais detalhes</kbd> → <kbd>Instalar mesmo assim</kbd>. O aviso aparece porque o app não está na loja.</li>
+    </ol>
+  </section>
+
+  <section class="aviso">
+    <h2>⚠ Leia antes de usar</h2>
+    <ul>
+      <li><strong>Projeto não oficial.</strong> Não tem nenhuma ligação com o WhatsApp ou a Meta.</li>
+      <li><strong>Risco para o número.</strong> O WhatsApp pode restringir ou banir números que usam ferramentas não oficiais. <strong>Use um número separado</strong> (outro chip), não o seu pessoal.</li>
+      <li><strong>O prompt tem o link secreto do seu WhatsApp.</strong> Quem tiver esse link consegue ler e mandar mensagens. Não compartilhe. Se vazar, toque em “Gerar link novo” no app.</li>
+      <li><strong>O Muse pode não estar disponível</strong> no seu país ou na sua conta, e os conectores podem mudar sem aviso.</li>
+      <li><strong>O celular precisa ficar ligado e com internet.</strong> De preferência no carregador e no Wi-Fi.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Dúvidas comuns</h2>
+    <details><summary>Posso conectar mais de um número?</summary>
+      <p>Sim. No app, toque em <kbd>Meus números</kbd> → <kbd>Adicionar número</kbd>. Todos usam o mesmo link do Muse: ele lê de todos e, para enviar, pergunta de qual número sai a mensagem.</p></details>
+    <details><summary>O Muse pede chave, token ou login</summary>
+      <p>Não precisa: a chave já está dentro do link. Responda “a autenticação é Nenhuma” ou, se houver um campo de autenticação, escolha <kbd>Nenhuma</kbd>. Se o conector antigo (versão 1.0, com chave separada) ainda estiver no Muse, apague-o e cole o prompt novo.</p></details>
+    <details><summary>O Muse fica esperando aprovação</summary>
+      <p>Na primeira vez, o Muse pede permissão para usar o WhatsApp. Toque em <kbd>Permitir</kbd> (ou <kbd>Permitir sempre</kbd>, se aparecer). Se o pedido não aparecer no chat, abra o menu do Muse → <kbd>Configurações</kbd> → <kbd>Conectores</kbd> → <kbd>WhatsApp</kbd> e libere por lá.</p></details>
+    <details><summary>O Muse diz “celular desconectado”</summary>
+      <p>O celular está desligado, sem internet, ou o Android fechou o app. Abra o Muse WPP e veja as bolinhas. Se “Ligação com o Muse” estiver vermelha, confira a internet. Confira também as permissões obrigatórias e libere o início automático (Xiaomi, Samsung e Motorola costumam exigir isso).</p></details>
+    <details><summary>O Muse diz “acesso negado”</summary>
+      <p>O link no Muse não é o atual (talvez você gerou um link novo). No app, copie o prompt de novo e cole no Muse.</p></details>
+    <details><summary>Reiniciei o celular. Preciso abrir o app?</summary>
+      <p>Não. Em até uns 2 minutos depois de ligar, o servidor volta sozinho. Em alguns aparelhos isso só funciona depois de liberar o “Início automático”.</p></details>
+    <details><summary>O Muse lê mensagens antigas?</summary>
+      <p>Lê o histórico recente que o WhatsApp envia ao conectar e tudo o que chegar depois. As mensagens ficam guardadas só no seu celular (as mais antigas que 90 dias são apagadas).</p></details>
+    <details><summary>Minhas mensagens passam por algum servidor?</summary>
+      <p>O WhatsApp roda no seu celular. Quando o Muse faz um pedido, ele passa por um repasse em lecodaro.com, que só encaminha e não guarda nada. O repasse guarda apenas um código (hash) da sua chave para recusar acessos errados.</p></details>
+    <details><summary>Tenho iPhone. Funciona?</summary>
+      <p>O app não roda no iPhone, porque o iOS não deixa um app ficar ligado como servidor. Mas o seu número pode estar no iPhone: instale o app num Android (pode ser um aparelho antigo parado em casa, no carregador e no Wi-Fi) e conecte nele o número do iPhone.</p></details>
+    <details><summary>Como desligar de vez?</summary>
+      <p>No app, toque em <kbd>Remover</kbd> em cada número e depois desinstale. No WhatsApp, você também pode remover o aparelho em “Aparelhos conectados”.</p></details>
+    <details><summary>Quero ver o código ou montar o meu</summary>
+      <p>O código é aberto: <a href="https://github.com/lenincst/muse-wpp">github.com/lenincst/muse-wpp</a>. Lá tem como compilar e hospedar o seu próprio relay.</p></details>
+  </section>
+
+  <footer>Muse WPP {{VERSION}} · atualizado em {{DATE}} · <a href="version.json">version.json</a></footer>
+</main>
+</body>
+</html>

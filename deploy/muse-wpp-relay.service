@@ -1,0 +1,38 @@
+# Exemplo de serviço systemd para o relay (alternativa ao docker-compose.yml).
+#   sudo useradd --system --no-create-home --shell /usr/sbin/nologin musewpp
+#   sudo install -d -o musewpp -g musewpp -m 0700 /var/lib/muse-wpp
+#   CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o muse-wpp-relay ./relay/cmd/muse-wpp-relay
+#   sudo install -m 0755 muse-wpp-relay /usr/local/bin/muse-wpp-relay
+#   sudo cp deploy/muse-wpp-relay.service /etc/systemd/system/ && sudo systemctl enable --now muse-wpp-relay
+#
+# O relay não guarda mensagens: só o cadastro dos aparelhos (hash do segredo e da chave).
+[Unit]
+Description=Muse WPP relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=musewpp
+Group=musewpp
+Environment=LISTEN=127.0.0.1:8787
+Environment=BASE_PATH=/muse-wpp
+Environment=TRUST_PROXY=1
+Environment=DATA_FILE=/var/lib/muse-wpp/devices.json
+ExecStart=/usr/local/bin/muse-wpp-relay
+Restart=always
+RestartSec=3
+MemoryMax=96M
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+ReadWritePaths=/var/lib/muse-wpp
+
+[Install]
+WantedBy=multi-user.target

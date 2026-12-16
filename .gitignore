@@ -1,0 +1,20 @@
+# segredos: NUNCA no repositório
+*.jks
+*.keystore
+keystore.properties
+*.env
+.env*
+relay/data/
+
+# gerados
+site/dist/
+app-android/app/libs/*.aar
+app-android/app/libs/*-sources.jar
+app-android/**/build/
+app-android/.gradle/
+app-android/.kotlin/
+app-android/local.properties
+*.apk
+*.aab
+/bin/
+.idea/

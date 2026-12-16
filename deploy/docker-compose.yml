@@ -1,0 +1,24 @@
+# Relay do Muse WPP na VPS. Escuta só em 127.0.0.1 (o nginx faz o HTTPS).
+#   docker compose -f deploy/docker-compose.yml up -d --build
+services:
+  muse-wpp-relay:
+    build:
+      context: ..
+      dockerfile: relay/Dockerfile
+    image: muse-wpp-relay:latest
+    container_name: muse-wpp-relay
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - muse-wpp-relay-data:/data
+    mem_limit: 128m
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  muse-wpp-relay-data:

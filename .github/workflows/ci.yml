@@ -1,0 +1,120 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: "teste = APK de debug (sem chave); release = APK assinado para o site"
+        type: choice
+        options: [teste, release]
+        default: teste
+      version:
+        description: "Versão (ex.: 1.0.0)"
+        required: true
+        default: "1.0.0"
+      notes:
+        description: "Notas da versão"
+        required: false
+        default: ""
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+
+  apk-teste:
+    # APK de debug (assinatura de debug do Android, sem precisar da chave)
+    if: github.event_name == 'workflow_dispatch' && inputs.tipo == 'teste'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: NDK e gomobile
+        run: |
+          # Android SDK já vem instalado no runner ubuntu (ANDROID_HOME)
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "ndk;27.2.12479018" "platforms;android-35" "build-tools;35.0.0"
+          XM=$(go list -m -f '{{.Version}}' golang.org/x/mobile)
+          go install golang.org/x/mobile/cmd/gomobile@$XM golang.org/x/mobile/cmd/gobind@$XM
+          echo "$HOME/go/bin" >> "$GITHUB_PATH"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - run: bash ./scripts/build-aar.sh
+      - name: APK debug
+        env:
+          IN_VERSION: ${{ inputs.version }}
+        run: |
+          cd app-android
+          ./gradlew --no-daemon assembleDebug -PversionName="$IN_VERSION-teste" -PversionCode="${{ github.run_number }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: muse-wpp-teste-apk
+          path: app-android/app/build/outputs/apk/debug/*.apk
+
+  release:
+    # Gera o APK assinado + site/dist quando sai uma tag vX.Y.Z
+    # ou pelo botão "Run workflow" escolhendo tipo = release.
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.tipo == 'release')
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "17" }
+      - name: NDK e gomobile
+        run: |
+          # Android SDK já vem instalado no runner ubuntu (ANDROID_HOME)
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "ndk;27.2.12479018" "platforms;android-35" "build-tools;35.0.0"
+          XM=$(go list -m -f '{{.Version}}' golang.org/x/mobile)
+          go install golang.org/x/mobile/cmd/gomobile@$XM golang.org/x/mobile/cmd/gobind@$XM
+          echo "$HOME/go/bin" >> "$GITHUB_PATH"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - name: Chave de assinatura (dos secrets do repositório)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.MUSEWPP_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.MUSEWPP_KEYSTORE_PASSWORD }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/sign"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/sign/release.jks"
+          cat > "$RUNNER_TEMP/sign/keystore.properties" <<EOF
+          storeFile=$RUNNER_TEMP/sign/release.jks
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=musewpp
+          keyPassword=$KEYSTORE_PASSWORD
+          EOF
+      - name: Build
+        env:
+          MUSEWPP_SIGNING: ${{ runner.temp }}/sign/keystore.properties
+          IN_VERSION: ${{ inputs.version }}
+          IN_NOTES: ${{ inputs.notes }}
+        run: |
+          CODE="${{ github.run_number }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            bash ./scripts/release.sh "$IN_VERSION" "$CODE" "$IN_NOTES"
+          else
+            bash ./scripts/release.sh "${GITHUB_REF_NAME#v}" "$CODE" "$(git tag -l --format='%(contents:subject)' "$GITHUB_REF_NAME")"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: site/dist/
+      - name: Limpar chave
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/sign"
