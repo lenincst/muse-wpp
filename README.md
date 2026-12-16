@@ -137,7 +137,7 @@ cd app-android && ./gradlew assembleDebug \
 
 ### Publicar uma versão nova
 
-1. Rode `./scripts/release.sh 1.1.0 8 "o que mudou"`, ou use o GitHub Actions com `tipo = release`. O `versionCode` (8 no exemplo) é um inteiro que **sempre sobe**.
+1. Use o GitHub Actions com `tipo = release` e a versão (ex.: `1.2.0`), ou rode `./scripts/release.sh 1.2.0 10200 "o que mudou"`. O `versionCode` é um inteiro que **sempre sobe**: o CI calcula a partir da versão (1.2.0 vira 10200).
    O resultado é `site/dist/`, com `index.html`, `version.json` e `muse-wpp-<versão>.apk`.
 2. Publique `site/dist/*` no servidor.
 3. Os apps instalados leem `version.json` ao abrir e mostram o aviso "Versão nova disponível".

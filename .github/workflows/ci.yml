@@ -105,12 +105,14 @@ jobs:
           IN_VERSION: ${{ inputs.version }}
           IN_NOTES: ${{ inputs.notes }}
         run: |
-          CODE="${{ github.run_number }}"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            bash ./scripts/release.sh "$IN_VERSION" "$CODE" "$IN_NOTES"
-          else
-            bash ./scripts/release.sh "${GITHUB_REF_NAME#v}" "$CODE" "$(git tag -l --format='%(contents:subject)' "$GITHUB_REF_NAME")"
-          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then V="$IN_VERSION"; N="$IN_NOTES"
+          else V="${GITHUB_REF_NAME#v}"; N="$(git tag -l --format='%(contents:subject)' "$GITHUB_REF_NAME")"; fi
+          # versionCode vem da versão (1.2.3 -> 10203): sempre sobe, não depende do número do build.
+          # (a 1.1.0 saiu com 8; qualquer 1.x.y daqui para frente fica acima disso)
+          IFS=. read -r MA MI PA <<< "${V%%-*}"
+          CODE=$(( ${MA:-0} * 10000 + ${MI:-0} * 100 + ${PA:-0} ))
+          echo "versão $V -> versionCode $CODE"
+          bash ./scripts/release.sh "$V" "$CODE" "$N"
       - uses: actions/upload-artifact@v4
         with:
           name: site-dist
